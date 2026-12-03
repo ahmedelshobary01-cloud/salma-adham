@@ -1,4 +1,6 @@
 const c=require('crypto');
-module.exports=(req,res)=>{const s=require('./_o1')+require('./_o2')+require('./_o3');
-if(req.query&&req.query.c){const o=[];for(let i=0;i<s.length;i+=500)o.push(c.createHash('md5').update(s.slice(i,i+500)).digest('hex').slice(0,6));res.setHeader('Cache-Control','no-store');return res.json({len:s.length,h:o})}
+const X=t=>t.replace(/!(\d+)\./g,(m,n)=>'A'.repeat(+n));
+const H=t=>c.createHash('md5').update(t).digest('hex').slice(0,6);
+module.exports=(req,res)=>{const p=[X(require('./_o1')),X(require('./_o2')),X(require('./_o3'))];const s=p.join('');
+if(req.query&&req.query.c){res.setHeader('Cache-Control','no-store');return res.json({len:s.length,parts:p.map(x=>[x.length,H(x)])})}
 const b=Buffer.from(s,'base64');res.setHeader('Content-Type','image/jpeg');res.setHeader('Content-Length',b.length);res.setHeader('Cache-Control','public, max-age=86400');res.end(b)};
