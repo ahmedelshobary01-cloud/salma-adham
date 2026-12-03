@@ -1,0 +1,7 @@
+:root{--bg:#f8ece9;--ink:#5a1f2a;--soft:#7d5a5e;--gold:#a3283c;--gold2:#e2b9b5;--card:#fff8f6}
+#env{background:radial-gradient(circle at 50% 42%,#fbefec,#efd3cd)}
+#env .back{background:#ecc9c2}#env .pocket{background:#f5dcd6}#env .pocket::after{background:#f1d3cc}#env .flap{background:#eccdc6}
+#env .card{background:#fffaf8}#env .ci,#env .names{color:#8e1f33}
+.hero .photo{background-image:url(https://wedding-salma-adham.vercel.app/1.jpg)}
+.acard,.map,.note{border-color:#ecd0ca}.note{border-top-color:#ecd0ca;border-bottom-color:#ecd0ca}
+.ayah{color:#7a1f2b}
