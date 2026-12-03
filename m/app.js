@@ -3,6 +3,9 @@ const env=document.getElementById('env'),mus=document.getElementById('mus'),phot
 
 // background music: song4 only (no generated fallback)
 const song=new Audio('https://wedding-salma-adham.vercel.app/song4.mp3?v=7');song.loop=true;song.preload='auto';song.setAttribute('playsinline','');
+// start from the vocals (second 40), and come back to 40 each time it repeats
+const S=40;const toS=()=>{try{if(song.currentTime<S-1)song.currentTime=S}catch(e){}};
+['loadedmetadata','canplay','playing','timeupdate'].forEach(e=>song.addEventListener(e,toS));
 let songOn=false;
 const W=()=>document.getElementById('w');
 const play=()=>{const p=song.play();if(p&&p.then){p.then(()=>{songOn=true;W().style.opacity=1}).catch(()=>{songOn=false;retry()})}else{songOn=true}};
